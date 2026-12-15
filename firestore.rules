@@ -1,0 +1,41 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Signed in + verified email + institutional (@ac.bd or subdomain) address
+    function isInstitutionalUser() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.matches('.*@([A-Za-z0-9-]+\\.)*ac\\.bd');
+    }
+
+    function isOwner() {
+      return resource.data.userId == request.auth.uid;
+    }
+
+    function validNote() {
+      return request.resource.data.keys().hasOnly(['title', 'content', 'userId', 'createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.content is string
+        && request.resource.data.content.size() <= 2000
+        && request.resource.data.createdAt is timestamp;
+    }
+
+    match /notes/{noteId} {
+      allow read:   if isInstitutionalUser() && isOwner();
+      allow create: if isInstitutionalUser() && validNote();
+      allow update: if isInstitutionalUser() && isOwner() && validNote()
+                    && request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isInstitutionalUser() && isOwner();
+    }
+
+    // Everything else is denied
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

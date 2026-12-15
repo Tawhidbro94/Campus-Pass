@@ -1,0 +1,73 @@
+export const EVENTS = [
+  {
+    id: "techfest",
+    title: "Tech Fest 2027",
+    date: "22 Jan 2027, 10:00 AM",
+    venue: "Main Auditorium",
+    price: 200,
+    tag: "Technology",
+    emoji: "💻",
+    gradient: "from-indigo-500 to-violet-500",
+    blurb: "Project showcases, robotics demos and a live coding arena.",
+  },
+  {
+    id: "cultural",
+    title: "Cultural Night",
+    date: "05 Feb 2027, 6:30 PM",
+    venue: "Open Air Stage",
+    price: 150,
+    tag: "Culture",
+    emoji: "🎭",
+    gradient: "from-rose-500 to-orange-400",
+    blurb: "Music, dance and drama performed by student clubs.",
+  },
+  {
+    id: "hackathon",
+    title: "24h Hackathon",
+    date: "19 Feb 2027, 9:00 AM",
+    venue: "CSE Lab Complex",
+    price: 300,
+    tag: "Competition",
+    emoji: "⚡",
+    gradient: "from-emerald-500 to-teal-400",
+    blurb: "Build in a day with mentors, snacks and real prizes.",
+  },
+  {
+    id: "career",
+    title: "Career Fair",
+    date: "03 Mar 2027, 11:00 AM",
+    venue: "Convention Hall",
+    price: 0,
+    tag: "Career",
+    emoji: "🧑‍💼",
+    gradient: "from-sky-500 to-cyan-400",
+    blurb: "Meet recruiters and alumni from top local companies.",
+  },
+  {
+    id: "football",
+    title: "Inter-Dept Football Final",
+    date: "14 Mar 2027, 4:00 PM",
+    venue: "University Ground",
+    price: 100,
+    tag: "Sports",
+    emoji: "⚽",
+    gradient: "from-lime-500 to-green-500",
+    blurb: "The season finale with a live crowd and food stalls.",
+  },
+  {
+    id: "poetry",
+    title: "Poetry Evening",
+    date: "28 Mar 2027, 5:30 PM",
+    venue: "Library Garden",
+    price: 50,
+    tag: "Arts",
+    emoji: "📜",
+    gradient: "from-fuchsia-500 to-pink-400",
+    blurb: "A calm open-mic night under string lights.",
+  },
+];
+
+export function buildBookingDetails(event, seats = 1) {
+  const total = event.price * seats;
+  return `Date: ${event.date}\nVenue: ${event.venue}\nSeats: ${seats}\nTotal: ${total === 0 ? "Free" : `৳${total}`}`;
+}

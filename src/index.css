@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 33% 98%;
+    --foreground: 232 38% 14%;
+    --card: 0 0% 100%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 232 38% 14%;
+    --muted: 240 30% 95%;
+    --muted-foreground: 233 14% 42%;
+    --border: 235 30% 89%;
+    --destructive: 0 78% 56%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.2);
+  }
+}
+
+@layer components {
+  .gradient-text {
+    background: linear-gradient(110deg, #4f46e5, #7c3aed 40%, #f59e0b);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradientShift 8s ease infinite;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, hsl(var(--primary) / 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--primary) / 0.06) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, black 30%, transparent 75%);
+  }
+
+  /* Ticket shape with notches on the sides and a perforated divider */
+  .ticket {
+    position: relative;
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    -webkit-mask:
+      radial-gradient(circle 10px at 0 var(--notch, 72px), transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 10px at 100% var(--notch, 72px), transparent 98%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 10px at 0 var(--notch, 72px), transparent 98%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 10px at 100% var(--notch, 72px), transparent 98%, #000) right / 51% 100% no-repeat;
+  }
+
+  .perforation {
+    border-top: 2px dashed hsl(var(--border));
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, hsl(var(--muted)) 25%, #fff 50%, hsl(var(--muted)) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+    border-radius: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Radix dialog open animations (no tailwindcss-animate needed) */
+@keyframes overlayIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialogIn {
+  from { opacity: 0; scale: 0.92; translate: 0 12px; }
+  to { opacity: 1; scale: 1; translate: 0 0; }
+}
+[data-radix-dialog-overlay][data-state="open"] { animation: overlayIn 0.2s ease-out; }
+[data-radix-dialog-content][data-state="open"] { animation: dialogIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
